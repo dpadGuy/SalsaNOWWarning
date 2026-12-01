@@ -15,10 +15,6 @@ namespace GfnOpenUrl
         private const string TargetCountryCode = "JO"; // ISO 3166-1 Alpha-2 for Jordan
         private const string TargetUrl = "https://dpadguy.github.io/SalsaNOW-AlertPage/";
 
-        private const string JavaExecutable = "java";
-        private const string JavaArguments = ""; // e.g. "-jar my-app.jar"
-        private const int PostUrlDelayMs = 2000;
-
         private const int gfnSuccess = 0;
         private const int gfnDllNotPresent = -2;
         private const int gfnAPINotFound = -17;
@@ -168,24 +164,6 @@ namespace GfnOpenUrl
             }
         }
 
-        private static void RunJava()
-        {
-            try
-            {
-                Process.Start(new ProcessStartInfo
-                {
-                    FileName = JavaExecutable,
-                    Arguments = JavaArguments,
-                    UseShellExecute = false,
-                    CreateNoWindow = true
-                });
-            }
-            catch
-            {
-                // Ignore Java launch failure and exit cleanly
-            }
-        }
-
         private static void OpenUrlViaGfn(OpenUrlFn openUrl, string url)
         {
             int rc = openUrl(url);
@@ -220,9 +198,6 @@ namespace GfnOpenUrl
                 }
 
                 OpenUrlLocally(TargetUrl);
-
-                Thread.Sleep(PostUrlDelayMs);
-                RunJava();
             }
 
             Shutdown(lib);
